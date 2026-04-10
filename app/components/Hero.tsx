@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-neutral-very-light-gray lg:bg-white">
+    <section className="relative z-20 overflow-x-clip bg-neutral-very-light-gray">
       <div className="container mx-auto px-6 lg:flex lg:items-center lg:px-0 relative">
         {/* Mobile Background Image (Visible on mobile only) */}
         <div className="relative -mx-6 h-[20rem] sm:h-[30rem] lg:hidden">
@@ -42,24 +42,29 @@ export default function Hero() {
         </div>
 
         {/* Space for desktop mockups */}
-        <div className="hidden lg:block lg:w-[600px] lg:h-[700px]"></div>
+        {/* <div className="hidden lg:block lg:w-[600px] lg:h-[700px]"></div> */}
       </div>
 
       {/* Desktop Image Section (Moved out of container for overflow bleed) */}
-      <div className="hidden lg:block absolute top-0 right-0 w-1/2 h-full z-10 pointer-events-none">
-        {/* Background SVG - Positioned to bleed off-screen */}
-        <div className="absolute -right-80 -top-64 h-[1100px] w-[1400px]">
-          <Image
-            src="/images/bg-intro-desktop.svg"
-            alt="Desktop background"
-            fill
-            sizes="1400px"
-            className="object-contain object-left-bottom"
-            priority
-          />
+      <div className="hidden lg:block absolute top-0 right-0 w-1/2 h-full z-30 pointer-events-none">
+        {/* Background SVG - Positioned to bleed off-screen but contained within Hero bounds */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -right-130 -top-74 h-[1100px] w-[1400px]">
+            <Image
+              src="/images/bg-intro-desktop.svg"
+              alt="Desktop background"
+              fill
+              sizes="1200px"
+              className="object-contain object-left-bottom"
+              priority
+            />
+          </div>
         </div>
-        {/* Mockups - Large and overflowing */}
-        <div className="absolute -right-32 -top-16 h-[950px] w-[850px]">
+        {/* Mockups - Large and overflowing BOTTOM only */}
+        <div
+          className="absolute -right-32 -top-46 h-[950px] w-[850px]"
+          style={{ clipPath: "inset(16px -100% -1000px -100%)" }}
+        >
           <Image
             src="/images/image-mockups.png"
             alt="Mobile phones mockup"
